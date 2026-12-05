@@ -1,0 +1,122 @@
+=== 1. Ejemplo de la tarea ===
+Entrada: {"categoria":"flora","texto":"hojas","pagina":2,"limite":2}
+Resultado: total=5, pagina=2, limite=2, ids=[6, 10]
+{
+  "total": 5,
+  "pagina": 2,
+  "limite": 2,
+  "datos": [
+    {
+      "id": 6,
+      "categoria": "flora",
+      "descripcion": "Hojas secas bajo el arbol",
+      "fecha": "2026-10-06"
+    },
+    {
+      "id": 10,
+      "categoria": "flora",
+      "descripcion": "Hojas nuevas en el brote",
+      "fecha": "2026-10-10"
+    }
+  ]
+}
+
+=== 2. Sin filtros (valores predeterminados) ===
+Entrada: {}
+Resultado: total=12, pagina=1, limite=5, ids=[1, 2, 3, 4, 5]
+{
+  "total": 12,
+  "pagina": 1,
+  "limite": 5,
+  "datos": [
+    {
+      "id": 1,
+      "categoria": "flora",
+      "descripcion": "Hojas pequeñas en la ladera",
+      "fecha": "2026-10-01"
+    },
+    {
+      "id": 2,
+      "categoria": "fauna",
+      "descripcion": "Ave junto al sendero",
+      "fecha": "2026-10-02"
+    },
+    {
+      "id": 3,
+      "categoria": "geologia",
+      "descripcion": "Roca porosa en el cauce",
+      "fecha": "2026-10-03"
+    },
+    {
+      "id": 4,
+      "categoria": "flora",
+      "descripcion": "Hojas anchas cerca del rio",
+      "fecha": "2026-10-04"
+    },
+    {
+      "id": 5,
+      "categoria": "fauna",
+      "descripcion": "Insecto sobre una rama",
+      "fecha": "2026-10-05"
+    }
+  ]
+}
+
+=== 3. Solo texto ===
+Entrada: {"texto":"junto"}
+Resultado: total=2, pagina=1, limite=5, ids=[2, 8]
+{
+  "total": 2,
+  "pagina": 1,
+  "limite": 5,
+  "datos": [
+    {
+      "id": 2,
+      "categoria": "fauna",
+      "descripcion": "Ave junto al sendero",
+      "fecha": "2026-10-02"
+    },
+    {
+      "id": 8,
+      "categoria": "flora",
+      "descripcion": "Flor blanca junto al camino",
+      "fecha": "2026-10-08"
+    }
+  ]
+}
+
+=== 4. Sin coincidencias ===
+Entrada: {"categoria":"mineral"}
+Resultado: total=0, pagina=1, limite=5, ids=[]
+{
+  "total": 0,
+  "pagina": 1,
+  "limite": 5,
+  "datos": []
+}
+
+=== 5. Página fuera de rango (conserva el total) ===
+Entrada: {"categoria":"flora","pagina":99}
+Resultado: total=6, pagina=99, limite=5, ids=[]
+{
+  "total": 6,
+  "pagina": 99,
+  "limite": 5,
+  "datos": []
+}
+
+=== 6. Página inválida (0) ===
+Entrada: {"pagina":0}
+Resultado: ERROR (ErrorValidacion): pagina debe ser un entero mayor o igual a 1
+
+=== 7. Límite inválido (21) ===
+Entrada: {"limite":21}
+Resultado: ERROR (ErrorValidacion): limite debe ser un entero entre 1 y 20
+
+=== 8. Límite decimal (2.5) ===
+Entrada: {"limite":2.5}
+Resultado: ERROR (ErrorValidacion): limite debe ser un entero entre 1 y 20
+
+=== 9. Página como texto ("2") ===
+Entrada: {"pagina":"2"}
+Resultado: ERROR (ErrorValidacion): pagina debe ser un entero mayor o igual a 1

@@ -1,0 +1,29 @@
+### Caso 1: lote válido
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[0,65,3661]}
+
+### Caso 2: arreglo vacío
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[]}
+
+### Caso 3: entradas inválidas
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[60,-1,"90",2.5]}
+
+### Caso 4: falta el arreglo
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{}
+
+### Caso 5: fuera del rango seguro
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[9007199254740992]}

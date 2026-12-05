@@ -1,0 +1,25 @@
+PS C:\Users\colin\Documents\PSBW\PracticandoNodeExpress> node ejercicio08/demo.cjs                                      
+PS C:\Users\colin\Documents\PSBW\PracticandoNodeExpress> node ejercicio08/demo.cjs
+PRAGMA foreign_keys = 1 (1 = activadas)
+
+=== Primera preparación ===
+Filas: { constelaciones: 3, estrellas: 3 }
+
+=== Segunda preparación (no debe duplicar) ===
+Filas: { constelaciones: 3, estrellas: 3 }
+
+=== Resumen de constelaciones ===
+┌─────────┬────┬─────────┬────────────────────┬─────────────────┐
+│ (index) │ id │ nombre  │ cantidad_estrellas │ promedio_brillo │
+├─────────┼────┼─────────┼────────────────────┼─────────────────┤
+│ 0       │ 1  │ 'Orion' │ 2                  │ 5               │
+│ 1       │ 2  │ 'Lira'  │ 1                  │ 8               │
+│ 2       │ 3  │ 'Cisne' │ 0                  │ null            │
+└─────────┴────┴─────────┴────────────────────┴─────────────────┘
+
+=== Estrella con constelación inexistente (999) ===
+Error capturado: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+¿Quedó guardada la fila con id 100? NO (correcto)
+Filas antes: { constelaciones: 3, estrellas: 3 } | después: { constelaciones: 3, estrellas: 3 }
+
+Conexión cerrada.

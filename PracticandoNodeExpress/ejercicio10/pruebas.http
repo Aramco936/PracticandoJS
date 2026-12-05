@@ -1,0 +1,56 @@
+### Caso 1: registrar D'Angelo (la comilla no debe romper nada)
+POST http://127.0.0.1:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"D'Angelo"}
+
+### Caso 2: buscar D'Angelo
+GET http://127.0.0.1:3010/api/etiquetas?buscar=D%27Angelo
+
+### Caso 3: registrar el mismo nombre otra vez
+POST http://127.0.0.1:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"D'Angelo"}
+
+### Caso 4: PATCH con id inexistente
+PATCH http://127.0.0.1:3010/api/etiquetas/999
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### Caso 5: DELETE con id inexistente
+DELETE http://127.0.0.1:3010/api/etiquetas/999
+
+### Caso 6: entrada inválida (nombre vacío)
+POST http://127.0.0.1:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"   "}
+
+### Caso 7: id inválido
+PATCH http://127.0.0.1:3010/api/etiquetas/abc
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### Caso 8: petición correcta después de los errores
+GET http://127.0.0.1:3010/api/etiquetas
+
+### Caso 9: PATCH exitoso (id 3 = D'Angelo en una base nueva)
+PATCH http://127.0.0.1:3010/api/etiquetas/3
+Content-Type: application/json
+
+{"nombre":"DAngelo"}
+
+### Caso 10: DELETE exitoso
+DELETE http://127.0.0.1:3010/api/etiquetas/3
+
+### Caso 11: ruta inexistente
+GET http://127.0.0.1:3010/api/otra
+
+### Caso 12: renombrar a un nombre ya existente
+PATCH http://127.0.0.1:3010/api/etiquetas/1
+Content-Type: application/json
+
+{"nombre":"Naranja"}

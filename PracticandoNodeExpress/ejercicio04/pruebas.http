@@ -1,0 +1,26 @@
+### Caso 1: división 12/3
+GET http://localhost:3004/api/operaciones/division?a=12&b=3
+
+### Caso 2: raíz de 81
+GET http://localhost:3004/api/operaciones/raiz?valor=81
+
+### Caso 3: falta un parámetro
+GET http://localhost:3004/api/operaciones/division?a=12
+
+### Caso 4: división entre cero
+GET http://localhost:3004/api/operaciones/division?a=12&b=0
+
+### Caso 5: raíz de un negativo
+GET http://localhost:3004/api/operaciones/raiz?valor=-4
+
+### Caso 6: ruta inexistente
+GET http://localhost:3004/api/operaciones/potencia?a=2
+
+### Caso 7: parámetro no numérico
+GET http://localhost:3004/api/operaciones/division?a=hola&b=3
+
+### Caso 8: parámetro repetido
+GET http://localhost:3004/api/operaciones/division?a=1&a=2&b=3
+
+### Caso 9: parámetro vacío
+GET http://localhost:3004/api/operaciones/raiz?valor=

@@ -1,0 +1,29 @@
+### Caso 1: ejemplo de la tarea
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":15,"maximo":25}
+
+### Caso 2: intervalo sin coincidencias
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[1,2,3],"minimo":10,"maximo":20}
+
+### Caso 3: límites invertidos
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[1,2,3],"minimo":10,"maximo":5}
+
+### Caso 4: dato de tipo incorrecto
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[1,"2",3]}
+
+### Caso 5: solo límite mínimo
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[1,5,10],"minimo":5}

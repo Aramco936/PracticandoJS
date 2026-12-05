@@ -1,0 +1,38 @@
+### Caso 1: ejemplo de la tarea (página 1)
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=1&limite=2
+
+### Caso 2: segunda página del ejemplo
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=2&limite=2
+
+### Caso 3: estación sin distinguir mayúsculas
+GET http://localhost:3009/api/registros?estacion=norte
+
+### Caso 4: sin coincidencias
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=100
+
+### Caso 5: página fuera de rango (conserva el total)
+GET http://localhost:3009/api/registros?estacion=Norte&pagina=9
+
+### Caso 6: límites invertidos
+GET http://localhost:3009/api/registros?minimo=20&maximo=10
+
+### Caso 7: página inválida (0)
+GET http://localhost:3009/api/registros?pagina=0
+
+### Caso 8: límite fuera de rango (21)
+GET http://localhost:3009/api/registros?limite=21
+
+### Caso 9: límite decimal
+GET http://localhost:3009/api/registros?limite=2.5
+
+### Caso 10: mínimo vacío
+GET http://localhost:3009/api/registros?minimo=
+
+### Caso 11: mínimo no numérico
+GET http://localhost:3009/api/registros?minimo=abc
+
+### Caso 12: mínimo repetido
+GET http://localhost:3009/api/registros?minimo=1&minimo=2
+
+### Caso 13: sin filtros (valores predeterminados)
+GET http://localhost:3009/api/registros

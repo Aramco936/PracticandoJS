@@ -1,0 +1,41 @@
+### Caso 1: valido
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":19.4,"longitud":-99.1}
+
+### Caso 2: extremos minimos permitidos 
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":-90,"longitud":-180}
+
+### Caso 3: extremos maximos permitidos 
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":90,"longitud":180}
+
+### Caso 4: errores simultaneos en ambos campos
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":"abc","longitud":200}
+
+### Caso 5: faltan los campos
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{}
+
+### Caso 6: fuera de rango por poco
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":90.0001,"longitud":0}
+
+### Caso 7: cadena numerica (no se convierte)
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":"19.4","longitud":-99.1}

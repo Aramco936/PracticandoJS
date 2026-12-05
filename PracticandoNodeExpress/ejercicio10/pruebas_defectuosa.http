@@ -1,0 +1,17 @@
+### Antes 1: POST de un nombre repetido responde 201 aunque no inserta nada
+POST http://127.0.0.1:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"Azul"}
+
+### Antes 2: PATCH de un id inexistente anuncia éxito
+PATCH http://127.0.0.1:3010/api/etiquetas/999
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### Antes 3: DELETE de un id inexistente responde 204
+DELETE http://127.0.0.1:3010/api/etiquetas/999
+
+### Antes 4 (déjalo al final): la comilla rompe el SQL y el servidor se cae
+GET http://127.0.0.1:3010/api/etiquetas?buscar=D%27Angelo

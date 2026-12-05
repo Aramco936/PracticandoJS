@@ -1,0 +1,65 @@
+PS C:\Users\colin\Documents\PSBW\PracticandoNodeExpress> node material_apoyo/preparar.cjs 07 ejercicio07/paquetes.sqlite
+Base preparada: C:\Users\colin\Documents\PSBW\PracticandoNodeExpress\ejercicio07\paquetes.sqlite
+PS C:\Users\colin\Documents\PSBW\PracticandoNodeExpress> node ejercicio07/demo.cjs
+Datos iniciales:
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'recibido'    │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+=== 1. Saltar un estado (recibido -> despachado) ===
+Intento: cambiarEstado(1, "despachado")
+Resultado: transicion_invalida
+Estado después: P001 -> recibido
+
+=== 2. Transición permitida (recibido -> clasificado) ===
+Intento: cambiarEstado(1, "clasificado")
+Resultado: actualizado
+Estado después: P001 -> clasificado
+
+=== 3. Repetir el mismo estado ===
+Intento: cambiarEstado(1, "clasificado")
+Resultado: transicion_invalida
+Estado después: P001 -> clasificado
+
+=== 4. Retroceder (clasificado -> recibido) ===
+Intento: cambiarEstado(2, "recibido")
+Resultado: transicion_invalida
+Estado después: P002 -> clasificado
+
+=== 5. Retroceder (despachado -> clasificado) ===
+Intento: cambiarEstado(3, "clasificado")
+Resultado: transicion_invalida
+Estado después: P003 -> despachado
+
+=== 6. Id inexistente ===
+Intento: cambiarEstado(999, "clasificado")
+Resultado: no_encontrado
+Estado después: no existe el paquete 999
+
+=== 7. Id inválido (0) ===
+Intento: cambiarEstado(0, "clasificado")
+Resultado: ERROR (ErrorValidacion): id debe ser un entero positivo
+
+=== 8. Estado inválido ("perdido") ===
+Intento: cambiarEstado(1, "perdido")
+Resultado: ERROR (ErrorValidacion): nuevoEstado debe ser uno de: recibido, clasificado, despachado
+Estado después: P001 -> clasificado
+
+=== 9. Id como texto ("1") ===
+Intento: cambiarEstado("1", "clasificado")
+Resultado: ERROR (ErrorValidacion): id debe ser un entero positivo
+
+Estado final de todos los paquetes:
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+Conexión cerrada.
